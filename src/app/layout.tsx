@@ -15,6 +15,8 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
+  // Makes the opengraph-image / icon URLs absolute (basePath is added by Next).
+  metadataBase: new URL("https://d4rkr0n1n.github.io"),
   title: "Blogs · Mridul Roy",
   description: "Notes on infrastructure, security and delivery.",
 };
