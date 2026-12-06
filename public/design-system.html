@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phosphor Terminal design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--void:#080b0b;--band:#0b100d;--card:#101712;--chrome:#151b18;--tile:#18241a;--line:#23302b;--ls:#35453a;--la:#3b5240;--cream:#eaf0e7;--ink:#b5c1b8;--body:#a0afa3;--muted:#8fa393;--faded:#89998e;--dim:#728576;--ph:#b5f66a;--phh:#d1ff9e;--warn:#d3af73}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--void);color:var(--cream);font:14px/1.7 "DM Mono",monospace;background-image:linear-gradient(rgba(181,246,106,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(181,246,106,.035) 1px,transparent 1px);background-size:52px 52px}
+.wrap{max-width:1180px;margin:0 auto;padding:48px max(5vw,16px)}
+.label{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--ph)}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;text-transform:uppercase;margin:0}
+h1{font-size:clamp(2.6rem,6vw,5rem);line-height:.95;letter-spacing:-.07em;margin-top:18px}
+h2{font-size:clamp(1.8rem,4vw,3rem);letter-spacing:-.06em;margin-top:14px}
+h3{font-size:13px;letter-spacing:.15em;color:var(--faded);font-family:"DM Mono";margin:28px 0 12px}
+.ph{color:var(--ph)}
+p{color:var(--body);max-width:640px}
+section{border-top:1px solid var(--line);padding:56px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.sw{border:1px solid var(--line);background:var(--card);border-radius:8px;overflow:hidden}
+.chip{height:64px;border-bottom:1px solid var(--line)}
+.meta{padding:10px 12px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.meta b{color:var(--cream);font-weight:500}.meta code{color:var(--faded);font-size:12px}
+.meta small{flex-basis:100%;color:var(--dim);font-size:11px;line-height:1.5}
+.ratio{font-size:10px;padding:1px 6px;border-radius:4px;border:1px solid}.ok{color:var(--ph);border-color:rgba(181,246,106,.4)}.deco{color:var(--dim);border-color:var(--ls)}
+.type{display:grid;gap:18px}.row{display:grid;grid-template-columns:160px 1fr;gap:16px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:16px}
+.row>span{font-size:11px;color:var(--dim)}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+.demo{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{font:inherit;font-size:11px;border-radius:6px;padding:15px 22px;display:inline-flex;gap:10px;align-items:center;cursor:pointer;text-decoration:none;transition:.15s}
+.btn-p{background:var(--ph);color:var(--void);font-weight:700;border:0}.btn-p:hover{background:var(--phh);transform:translateY(-3px)}
+.btn-s{background:none;color:var(--cream);border:1px solid var(--ls)}.btn-s:hover{border-color:var(--ph)}
+.btn-o{background:none;color:var(--ph);border:1px solid var(--ph);padding:10px 16px;font-size:10px}.btn-o:hover{background:var(--ph);color:var(--void)}
+.tag{border:1px solid var(--ls);background:var(--chrome);padding:6px 10px;font-size:10px;color:var(--body)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--ph);display:inline-block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:26px;transition:.2s}.card:hover{border-color:rgba(181,246,106,.55);box-shadow:0 0 44px rgba(181,246,106,.12);transform:translateY(-3px)}
+.tile{width:46px;height:46px;border:1px solid var(--la);background:var(--tile);border-radius:6px;display:grid;place-items:center;color:var(--ph)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:36px}.idx{font:700 44px "Space Grotesk";color:#28362b}
+.card h4{font:700 22px/1.15 "Space Grotesk";letter-spacing:-.05em;margin:12px 0}
+.card p{font-size:12px;color:var(--muted)}
+.term{border:1px solid var(--line);background:rgba(14,19,18,.8);border-radius:12px;overflow:hidden;box-shadow:0 0 44px rgba(181,246,106,.12);max-width:560px}
+.bar{height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:var(--chrome);border-bottom:1px solid var(--line);font-size:10px;color:var(--faded)}
+.lights{display:flex;gap:7px}.lights i{width:10px;height:10px;border-radius:50%}
+.out{padding:18px 20px;font-size:12px;line-height:2;color:#a1b3a6}.out .w{color:var(--warn)}.out .c{color:var(--ph)}
+.status{display:flex;justify-content:space-between;padding:10px 20px;border-top:1px solid var(--line);background:var(--band);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--dim)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.rule{border:1px solid var(--line);background:var(--band);padding:18px;border-radius:8px}
+.rule b{display:block;color:var(--ph);font-weight:500;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}.rule div{color:var(--body);font-size:13px}
+code.k{color:var(--ph)}
+</style></head><body><div class="wrap">
+<div class="label">mridul.roy / design system</div>
+<h1>Phosphor <span class="ph">terminal.</span></h1>
+<p>The tokens, type and components behind d4rkr0n1n.github.io. Tokens live in <code class="k">design/tokens.ts</code>. Tailwind and the OG image both read from it, so a colour only has to change in one place.</p>
+
+<section><div class="label">01 / colour</div><h2>Tokens</h2>
+<p>One accent, a ladder of green-black surfaces, and six text tiers. Ratios are against <code class="k">void</code>. Every readable tier clears 4.5:1. <code class="k">dim</code> is the floor.</p>
+<h3>Surfaces</h3><div class="grid"><div class="sw"><div class="chip" style="background:#080b0b"></div><div class="meta"><b>void</b><code>#080b0b</code><small>page background, text on phosphor buttons</small></div></div><div class="sw"><div class="chip" style="background:#0b100d"></div><div class="meta"><b>band</b><code>#0b100d</code><small>alternate section bands, terminal status bar, announcement bar</small></div></div><div class="sw"><div class="chip" style="background:#0f1612"></div><div class="meta"><b>band-alt</b><code>#0f1612</code><small>stats strip</small></div></div><div class="sw"><div class="chip" style="background:#0e1312"></div><div class="meta"><b>surface</b><code>#0e1312</code><small>terminal body, mobile menu (`.shell-card`)</small></div></div><div class="sw"><div class="chip" style="background:#101712"></div><div class="meta"><b>card</b><code>#101712</code><small>cards, contact panel, modal rows</small></div></div><div class="sw"><div class="chip" style="background:#151b18"></div><div class="meta"><b>chrome</b><code>#151b18</code><small>terminal/modal title bars, tags</small></div></div><div class="sw"><div class="chip" style="background:#18241a"></div><div class="meta"><b>tile</b><code>#18241a</code><small>icon tiles</small></div></div></div><h3>Lines</h3><div class="grid"><div class="sw"><div class="chip" style="background:#23302b"></div><div class="meta"><b>line</b><code>#23302b</code><small>default borders and dividers</small></div></div><div class="sw"><div class="chip" style="background:#35453a"></div><div class="meta"><b>line-strong</b><code>#35453a</code><small>secondary buttons, timeline rail, stat dividers, tags</small></div></div><div class="sw"><div class="chip" style="background:#3b5240"></div><div class="meta"><b>line-accent</b><code>#3b5240</code><small>icon tile borders</small></div></div></div><h3>Text</h3><div class="grid"><div class="sw"><div class="chip" style="background:#eaf0e7"></div><div class="meta"><b>cream</b><code>#eaf0e7</code><span class="ratio ok">17.0:1</span><small>headlines, primary text</small></div></div><div class="sw"><div class="chip" style="background:#b5c1b8"></div><div class="meta"><b>ink</b><code>#b5c1b8</code><span class="ratio ok">10.6:1</span><small>lead paragraphs, emphasis in body</small></div></div><div class="sw"><div class="chip" style="background:#a0afa3"></div><div class="meta"><b>body</b><code>#a0afa3</code><span class="ratio ok">8.6:1</span><small>body copy</small></div></div><div class="sw"><div class="chip" style="background:#8fa393"></div><div class="meta"><b>muted</b><code>#8fa393</code><span class="ratio ok">7.4:1</span><small>card copy, secondary paragraphs</small></div></div><div class="sw"><div class="chip" style="background:#89998e"></div><div class="meta"><b>faded</b><code>#89998e</code><span class="ratio ok">6.6:1</span><small>nav links, captions</small></div></div><div class="sw"><div class="chip" style="background:#728576"></div><div class="meta"><b>dim</b><code>#728576</code><span class="ratio ok">5.0:1</span><small>meta, micro labels, placeholders (the floor: nothing readable goes dimmer)</small></div></div><div class="sw"><div class="chip" style="background:#28362b"></div><div class="meta"><b>ghost</b><code>#28362b</code><span class="ratio deco">1.6:1</span><small>decorative only (oversized index numbers); always aria-hidden</small></div></div></div><h3>Accent and status</h3><div class="grid"><div class="sw"><div class="chip" style="background:#b5f66a"></div><div class="meta"><b>phosphor</b><code>#b5f66a</code><span class="ratio ok">15.4:1</span><small>the one accent</small></div></div><div class="sw"><div class="chip" style="background:#d1ff9e"></div><div class="meta"><b>phosphor-hi</b><code>#d1ff9e</code><span class="ratio ok">17.4:1</span><small>hover on phosphor fills</small></div></div><div class="sw"><div class="chip" style="background:#d3af73"></div><div class="meta"><b>warn</b><code>#d3af73</code><span class="ratio ok">9.5:1</span><small>terminal warnings only</small></div></div><div class="sw"><div class="chip" style="background:#e67d70"></div><div class="meta"><b>dot-red</b><code>#e67d70</code><span class="ratio ok">7.1:1</span><small></small></div></div><div class="sw"><div class="chip" style="background:#dfba65"></div><div class="meta"><b>dot-amber</b><code>#dfba65</code><span class="ratio ok">10.7:1</span><small></small></div></div><div class="sw"><div class="chip" style="background:#85c47a"></div><div class="meta"><b>dot-green</b><code>#85c47a</code><span class="ratio ok">9.6:1</span><small></small></div></div></div></section>
+
+<section><div class="label">02 / type</div><h2>Two faces</h2>
+<div class="type">
+<div class="row"><span>Hero H1 · Space Grotesk 700<br>clamp(3.6rem,7vw,7rem) · -.085em</span><div style="font:700 56px/.95 'Space Grotesk';letter-spacing:-.085em">I MAKE <span class="ph">SYSTEMS</span></div></div>
+<div class="row"><span>Section H2 · 700<br>text-4xl / sm:text-6xl · -.07em</span><div style="font:700 40px/1 'Space Grotesk';letter-spacing:-.07em">TOOLS <span class="ph">OF THE TRADE.</span></div></div>
+<div class="row"><span>Card H3 · 700<br>text-2xl · -.05em</span><div style="font:700 24px 'Space Grotesk';letter-spacing:-.05em">Pipelines that don't betray you.</div></div>
+<div class="row"><span>Body · DM Mono 400<br>text-sm/base · leading-8</span><div style="color:var(--body)">Infrastructure. Security. Delivery. The unglamorous engineering that keeps everything else from falling apart.</div></div>
+<div class="row"><span>Micro label · DM Mono<br>10px min · +.24em</span><div class="label">02 / selected systems</div></div>
+</div></section>
+
+<section><div class="label">03 / components</div><h2>Parts bin</h2>
+<h3>Buttons, tags, status</h3>
+<div class="demo"><a class="btn btn-p" href="#">INSPECT MY WORK ↗</a><a class="btn btn-s" href="#">LET'S TALK →</a><a class="btn btn-o" href="#">INITIATE CONTACT ↗</a><span class="tag">TERRAFORM</span><span class="tag">VAULT</span><span style="font-size:10px;color:var(--faded)"><span class="dot"></span> AVAILABLE FOR PROJECTS</span></div>
+<h3>Card</h3>
+<div class="cards"><div class="card"><div class="top"><div class="tile">◇</div><span class="idx" aria-hidden="true">01</span></div><div class="label" style="letter-spacing:.15em">secure delivery</div><h4>Pipelines that don't betray you.</h4><p>CI/CD workflows, automated quality checks, and secrets management.</p><div class="demo" style="margin-top:20px"><span class="tag">JENKINS</span><span class="tag">VAULT</span></div></div>
+<div class="term"><div class="bar"><div class="lights" aria-hidden="true"><i style="background:#e67d70"></i><i style="background:#dfba65"></i><i style="background:#85c47a"></i></div><span>~/mridul/terminal</span><span style="color:var(--dim)">zsh</span></div><div class="out">mridul@localhost:~ $ ./introduce.sh<br>Everything is fine. That's suspicious.<br><span class="w">Type 'help' to interrogate this system.</span><br><span class="c">$</span> <span style="color:var(--dim)">enter command...</span></div><div class="status"><span>interactive shell</span><span class="ph">● session active</span></div></div></div>
+</section>
+
+<section><div class="label">04 / rules</div><h2>Non-negotiables</h2>
+<div class="rules">
+<div class="rule"><b>One accent</b><div>Phosphor is the only hue. No second accent, no light mode, no pill buttons.</div></div>
+<div class="rule"><b>Contrast floor</b><div>Readable text is 4.5:1 or better on void, band and card. Ghost is decoration only.</div></div>
+<div class="rule"><b>10px minimum</b><div>No text below 10px. Labels make up for size with tracking.</div></div>
+<div class="rule"><b>16px inputs on phones</b><div><code class="k">text-base sm:text-xs</code> so iOS doesn't zoom on focus.</div></div>
+<div class="rule"><b>No raw hex</b><div>Class names use tokens. A new shade means a new token.</div></div>
+<div class="rule"><b>Hide decoration</b><div>Glyphs like &lt;/&gt;, ● and index numbers get aria-hidden.</div></div>
+</div></section>
+</div></body></html>

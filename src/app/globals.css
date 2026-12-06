@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+/*
+ * Phosphor Terminal tokens. Reference: public/design-system.html
+ * Tailwind's default colour palette is cleared, so only these colours exist
+ * as utilities (bg-void, text-cream, border-line, …). A new shade means a new token.
+ */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Surfaces */
+  --color-void: #080b0b;
+  --color-band: #0b100d;
+  --color-band-alt: #0f1612;
+  --color-surface: #0e1312;
+  --color-card: #101712;
+  --color-chrome: #151b18;
+  --color-tile: #18241a;
+
+  /* Lines */
+  --color-line: #23302b;
+  --color-line-strong: #35453a;
+  --color-line-accent: #3b5240;
+
+  /* Text (ratios against void). dim is the floor for readable text. */
+  --color-cream: #eaf0e7; /* 17.0:1 */
+  --color-ink: #b5c1b8; /* 10.6:1 */
+  --color-body: #a0afa3; /* 8.6:1 */
+  --color-muted: #8fa393; /* 7.4:1 */
+  --color-faded: #89998e; /* 6.6:1 */
+  --color-dim: #728576; /* 5.0:1 */
+  --color-ghost: #28362b; /* 1.6:1, decorative only, always aria-hidden */
+
+  /* Accent and status */
+  --color-phosphor: #b5f66a;
+  --color-phosphor-hi: #d1ff9e;
+  --color-warn: #d3af73;
+  --color-dot-red: #e67d70;
+  --color-dot-amber: #dfba65;
+  --color-dot-green: #85c47a;
+
+  /* Type */
+  --font-display: var(--font-space-grotesk), sans-serif;
+  --font-mono: var(--font-dm-mono), monospace;
+  --text-micro: 10px; /* the minimum text size */
+  --text-micro--line-height: 1.5;
+  --tracking-label: 0.24em;
+  --tracking-hero: -0.085em;
+  --tracking-display: -0.07em;
+  --tracking-card: -0.05em;
+
+  /* Effects */
+  --shadow-glow: 0 0 44px rgb(181 246 106 / 0.12);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-void font-mono text-sm leading-[1.7] text-cream antialiased;
+    background-image:
+      linear-gradient(rgb(181 246 106 / 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(181 246 106 / 0.035) 1px, transparent 1px);
+    background-size: 52px 52px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-bold uppercase;
+  }
+
+  ::selection {
+    @apply bg-phosphor text-void;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-phosphor;
+  }
+}
